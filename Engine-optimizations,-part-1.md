@@ -20,7 +20,8 @@ Here’s how the rendering pipeline looks in JagDoom:
 
 ![image](https://user-images.githubusercontent.com/1173058/187534852-e2c083f1-666e-47d3-9452-75443312d328.png)
 
-### Phase 1 “BSP”
+**Phase 1 “BSP”**
+
 Walks the BSP tree recursively and clips the world geometry.
 
 ![image](https://user-images.githubusercontent.com/1173058/187533799-70e0b3e6-a36d-47be-ae1e-c1ec734c6b74.png)
@@ -32,33 +33,41 @@ The input for this phase is the player’s position and view angles and obviousl
 The other output is “vissubsectors” or “visible subsectors” - visible convex map areas that may contain game objects.
 This is a pretty heavy stage which can take a lot of CPU time depending on world geometry and how the BSP tree is laid out.
 
-### Phase 2 “WallPrep”
+**Phase 2 “WallPrep”**
+
 Computes additional properties for “wallcmds”, the output is what we’ll call “segments”. The segments now contain the information necessary to render vertical walls, along with the clipping information for sprite objects.
 
-### Phase 3 “SpritePrep”
+**Phase 3 “SpritePrep”**
+
 Walks the list of visible subsectors prepared in Phase 1, checks visibility for each object in each sub sector and produces the list of visible sprites, known as “vissprites”.
 Weapon sprites are also added to “vissprites”. The input for this stage is “vissubsectors” from Phase 1 and global game state.
 
-### Phase 4 “LatePrep”
+**Phase 4 “LatePrep”**
+
 Computes additional information for wall segments and “vissprites”, which will later be vital for rendering, and also checks if any of the textures or sprites need to be cached into RAM. The output for this stage is again, segments and vissprites and also - the cache flag.
 
-### Phase 5 “Cache”
+**Phase 5 “Cache”**
+
 Checks if the cache flag is true and will then copy the missing assets into main RAM, decompressing stuff along the way, if needed. Note that the game can actually run out of free RAM at this stage, depending on how many different textures and sprites are on screen simultaneously.
 
-### Phase 6 “SegCommands”
+**Phase 6 “SegCommands”**
+
 This is where the actual drawing begins. The list of segments from phases 1,2,3 and 4 is walked in sequential (front-to-back) order, for each X coordinate in each segment additional clipping is performed, the perspective divide is done and vertical columns for walls are rendered. We’ll refer to this part of the phase as Phase 6.a
 
 The other part is Phase 6.b, where rendering information for floors and ceilings is computed. The output for this stage is what’s called “visplanes” and the actual pixels for walls that you see on screen.
 
-### Phase 7 “DrawPlanes”
+**Phase 7 “DrawPlanes”**
+
 Takes the “visplanes” array computed at Phase 6 and draws floors and ceilings as horizontal spans. No additional information is produced in this phase.
 
-### Phase 8 “Sprites”
+**Phase 8 “Sprites”**
+
 Takes the list of visible sprites aka “vissprites” produced at phases 3 and 4 as the input and draws them in the back-to-front order, clipping them along the way to wall segments so that they are not seen through solid walls and visible through holes in them.
 
 No additional information is produced in this phase.
 
-### Phase 9 “Update”
+**Phase 9 “Update”**
+
 The only thing this phase does is swapping the framebuffers.
 
 ## Optimization opportunities
@@ -80,19 +89,22 @@ Most of the time, people end up combining both approaches by trying out differen
 
 ## The new pipeline
 
-### Primary CPU
+**Primary CPU**
 Jumps to Phase 1 “BSP” as before, but with a new twist: upon adding a new segment to the list of “wallcmds”, the main CPU now increments a value in the shared hardware register, thus letting the second CPU know that there’s a new element in the list. Once WallPrep completes, the main CPU then writes a special value to that register thus letting the other CPU know that no more segments are going to be appended to the list.
 
 ![image](https://user-images.githubusercontent.com/1173058/187535074-8dbb921d-13d7-4426-b4c3-5107e9115fe3.png)
 
-### Secondary CPU
+**Secondary CPU**
+
 The CPU will loop on the shared register value, waiting for more segments in the “wallcmds” list. Once the value is incremented by the primary CPU, the secondary CPU will proceed with Phase 2 and then jump straight to Phases 4 and 6.b for the new segment!  This allows us to do some heavy lifting on the secondary CPU even though the scene isn’t fully built by the primary CPU yet! This saves precious CPU cycles for when we get to Phase 7, which involves rendering the floors and ceilings.
 
-### Primary CPU
+**Primary CPU**
+
 Completes Phases 3 and proceeds with Phases 4 and 5 as normal. There are some notable changes and optimizations in these phases compared to the Jaguar version, but we’ll get to those some other time. All of this happens while the secondary CPU can still be busy with Phases 2,4+6b. The primary CPU waits for the secondary to catch up and then sends an instruction to join it in processing Phase 6.
 Both CPUs
 Both CPUs are now running Phase 6, which is basically “let’s draw some walls!”. Each CPU consumes one entry from the “wallcmds” list and run perspective projection and lighting computations independently from each other. This list is now a shared resource and we need a safe way to access it from the two CPUs without running into the risk of a bus conflict or of reading stale information. Thankfully, the SH-2 has a command called “TAS”, which stands for “Test-and-Set”.
-TAS
+
+## TAS
 This command allows the issuing CPU to lock the bus, check a value in memory to see if it is equal to zero, and then if it is - set it to a different value. The current value is then returned to the CPU and the bus is subsequently unlocked. Keeping the bus locked during the command ensures no other hardware can read or modify the value.
 
 By using TAS we can build a locking mechanism that guarantees safe concurrent access to some shared resource, or in this case - the list of walls. Here’s how it works: both CPUs will issue a TAS command, one of them will successfully grab ownership of the bus and flip the locking value from 0 to 1, which will basically tell everyone else “Hey, I want the shared resource behind this lock exclusively for myself” and then unlock the bus. When the other CPU as the result of its own TAS instruction sees that the value isn’t set to 0, it will then assume that the lock is owned by someone else and it will need to retry again at a later time.
@@ -126,10 +138,12 @@ This works fine as the Doom renderer has zero overdraw and walls do not overlap.
 
 Once the list is exhausted, the main CPU will then again wait for the secondary CPU to catch up (if necessary) and the secondary CPUs will then for any further commands.
 
-### Phase 7
+**Phase 7**
+
 The same approach as in Phase 6, but used for drawing floors and ceilings: lock, consume, unlock and draw. Again, the CPUs will then synchronise and will not move on to Phase 8 until both CPUs are done with Phase 7.
 
-### Phase 8
+**Phase 8**
+
 Okay, the sprites are a bit trickier. We can’t use the same approach here as sprites can overlap and objects closer to the camera can overdraw objects further away. We need to somehow ensure that whatever one CPU is drawing, the other can’t overdraw.  need to split the load of drawing pixels at least roughly equally.
 
 There are multiple ways you can tackle this problem, but D32XR does this by attempting to find the mean x coordinate on the screen for sprites, so that what is to the left and to the right of this coordinate has 50% of all sprite pixels sans the weapon. It would be natural to assume that the coordinates in question are located in the middle of the screen, but  often this is not the case.
