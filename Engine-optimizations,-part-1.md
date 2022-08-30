@@ -153,3 +153,6 @@ In this scene, for example, the mean coordinate is located in the left part of s
 ![image](https://user-images.githubusercontent.com/1173058/187533633-d0d21594-8ab7-4f99-a5ae-38cf6c3ca059.png)
 
 The main CPU will then proceed with rendering sprites to the left of the mean point, and the secondary CPU - the sprites to the right, while also clipping them to avoid the overdraw. This ensures that each CPU does a roughly equal amount of work.
+
+Written by Victor Luchits, 2022
+Editing by Matt aka MatteusBeus
