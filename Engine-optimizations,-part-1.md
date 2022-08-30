@@ -154,5 +154,6 @@ In this scene, for example, the mean coordinate is located in the left part of s
 
 The main CPU will then proceed with rendering sprites to the left of the mean point, and the secondary CPU - the sprites to the right, while also clipping them to avoid the overdraw. This ensures that each CPU does a roughly equal amount of work.
 
-Written by Victor Luchits, 2022
-Editing by Matt aka MatteusBeus
+Written by Victor Luchits (Vic), 2022
+
+Editing by Matt Bennion (MatteusBeus)
