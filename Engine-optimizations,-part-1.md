@@ -156,4 +156,4 @@ The main CPU will then proceed with rendering sprites to the left of the mean po
 
 Written by Victor Luchits (Vic), 2022
 
-Editing by Matt Bennion (MatteusBeus)
+Edited by Matt Bennion (MatteusBeus)
