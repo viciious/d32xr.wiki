@@ -146,7 +146,7 @@ The same approach as in Phase 6, but used for drawing floors and ceilings: lock,
 
 Okay, the sprites are a bit trickier. We can’t use the same approach here as sprites can overlap and objects closer to the camera can overdraw objects further away. We need to somehow ensure that whatever one CPU is drawing, the other can’t overdraw.  need to split the load of drawing pixels at least roughly equally.
 
-There are multiple ways you can tackle this problem, but D32XR does this by attempting to find the mean x coordinate on the screen for sprites, so that what is to the left and to the right of this coordinate has 50% of all sprite pixels sans the weapon. It would be natural to assume that the coordinates in question are located in the middle of the screen, but  often this is not the case.
+There are multiple ways you can tackle this problem, but D32XR does this by attempting to find the mean x coordinate on the screen for sprites, so that what is to the left and to the right of this coordinate has 50% of all sprite pixels sans the weapon. It would be natural to assume that the coordinates in question are located in the middle of the screen, but often this is not the case.
 
 In this scene, for example, the mean coordinate is located in the left part of screen, splitting the tree sprite roughly in half:
 
