@@ -15,7 +15,7 @@
 * Added 100% completion color indication to the kills/items/secret counters on the automap.
 
 # Changes in v2.1
-Fixed regressions:
+* Fixed regressions:
 * * SegaCD audio support didn’t work
 * * Random ‘R_FlatNumForName: not found’ error in 320px mode
 * * Glowing lights were broken
@@ -31,3 +31,88 @@ Fixed regressions:
 * The 320px mode screen size reduced from 184 to 180 pixels
 * Optimized maps loading time
 * Added support for custom finale text and background to the DMAPINFO lump
+
+# Changes in v2.0
+* Network support via the Zero Tolerance (aka Technopop) link cable.
+* Fullscreen 320×184px graphics mode.
+* A refined palette / colourmap has been added for improved visual fidelity, aka “high colour” mode.
+* Controller hot plugging support.
+* Anamorphic widescreen support for 16:9 screens.
+* 32X+ (CDDA tracks from CUE files) support has been added and is enabled when the MegaSD flash cart is detected.
+* Upon completing the game, the song “The End of DOOM” is now played during the final message.
+* The colormap now inverts during invulnerability to closer match the original DOS port of the game.
+* The AutoMap now has smooth scaling.
+* The maximum number of sound channels in the mixer has been increased from 4 to 8.
+* Monsters in neighboring sectors are now more likely to wake up when a player fires a weapon.
+* Sector lighting now defaults to high detail mode.
+* Imps and Cacodemons now have slower projectile speeds.
+* Doom 2 map specials are now supported.
+* Improved multi-threaded rendering of sprites.
+* The map title and stats are now displayed in the automap.
+* When possessing the sphere of invulnerability, the god mode face is now shown in the status bar.
+* The game can no longer be paused during multiplayer.
+* You can no longer attack, strafe or use things when in the automap.
+* The Spectre is now featured in the final cast sequence.
+
+# Changes in v1.5
+* Improved rendering performance by 25%.
+* Restored the “Sign of Evil” music track for E1M8.
+* Menu logos, font and HUD icons revamped by Polonium to closer match the original box art.
+* All maps have proper REJECT lumps now, boosting performance even further.
+* Restored the missing third sight and death grunts for zombie monsters.
+* The game now defaults to fullscreen video mode.
+* Pressing MODE+Start now switches to fist if you have berserk.
+* Fixed the automap being squished vertically and also tweaked default automap scale.
+* The automap is now anti-aliased.
+* Fixed the menu occasionally wouldn’t play the switch sound upon being brought up.
+* The second player can no longer pause or unpause the game in splitscreen mode.
+
+# Changes in v1.4
+* Added splitscreen coop and deathmatch modes.
+* Fixed sounds effects being in mono on real hardware.
+* Memory and CPU optimizations.
+* Changed 240p PAL mode to use letter-boxing instead of vertical stretching.
+* Pressing START button during the finale screen restarts the game now.
+
+# Changes in v1.3
+* New status bar graphics, that more closely match the PC original, by Wavy.
+* New “PAL Aspect ratio” option, which increases vertical screen resolution by 16 pixels, allowing the game graphics to be unsquished on PAL.
+* Improved UI responsiveness.
+* Restored bridge across the lava in MAP22 that had been missing in the Jaguar version of the map.
+
+# Changes in v1.2b
+* Fixed strobe lights flickering too fast.
+* Tweaked timings for the hold mode of the START button.
+
+# Changes in v1.2a
+* Improved compatibility with SRAM saves on older Everdrive models.
+
+# Changes in v1.2
+* Smooth 30FPS doors and platforms.
+* The DOOM logo now scrolls during introduction sequence like it does in PSX version the game.
+* Added XZ strafe mapping to options.
+* Menu wasn’t visible in automap mode.
+* Improved auditory cues in menus.
+* Pressing MODE + START now switches to fist.
+* Fixed gibbing animation in HUD.
+* Strafing now follows the USE action mapping, instead of being hardcoded to “C”.
+* Corrected monster animation speed on finale screen and added shot sounds.
+* The “New game” menu now remembers the last selected map until game’s restarted.
+
+# Changes in v1.1b
+* Automap scaling isn’t reset on loading a save state anymore.
+* Fixed an occasional Z_Free error in map selection menu.
+
+# Changes in v1.1a
+* Fixed chainsaw sounds.
+
+# Changes in v1.1
+* Added E3M3 “Deep Into the Code” music track.
+* Added support for dedicated strafe buttons (Y&Z or C&Z, Y for Use).
+* Fixed double damage taken in lava and slime.
+* Fixed powerups expiring at double rate.
+* The ‘always run’ mode no longer toggles fast turning.
+* Lost souls should now bounce off floors and ceilings (vanilla Doom bug).
+* Draw map titles in menus.
+* Navigation is menus should feel snappier now.
+* Removed the framerate option from video settings.
