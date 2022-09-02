@@ -1,3 +1,6 @@
+# Changes in v2.2a
+* Fixed weapon position being off-center at some screen resolutions. 
+
 # Changes in v2.2
 * New exclusive port of the original map “Slough of Despair” (MAP18) by Wavy.
 * Ported the “skinface” intermission background from the original game.
