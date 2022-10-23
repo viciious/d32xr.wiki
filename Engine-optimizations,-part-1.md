@@ -3,7 +3,7 @@ Let’s talk about Doom 32X Resurrection and why it performs 2 to 4 times faster
 
 To keep long story short, Doom uses what’s called the Binary Space Partitioning (BSP) algorithm to divide the world map into progressively smaller regions, which at the bottom level stored information on what pieces of geometry were “contained” within. This classic example of the “divide and conquer” approach allowed for better realtime culling of world geometry, which was super important for a 3D game like Doom at the time.
 
-If you want to learn more about the nitty gritty details of Doom renderer, I recommend reading the series of articles on Fabien Sanglard's [Website](https://fabiensanglard.net/doomIphone/doomClassicRenderer.php): Fabien also wrote a book dedicated to Doom engine called “The Game Engine Black Book: DOOM”, go buy it now.
+If you want to learn more about the nitty gritty details of Doom renderer, I recommend reading the series of articles on Felix Jones's [Website](http://altimit.systems/articles/Doom%20Engine%20Review/index.php) and Fabien Sanglard's ["Doom engine code review"](https://fabiensanglard.net/doomIphone/doomClassicRenderer.php)
 
 Doom 32X Resurrection descended from a port of Doom for Atari Jaguar which I will refer to as “JagDoom” for the rest of this article. The port was developed by John Carmack himself and made extensive use of Jaguar’s multi-CPU architecture.
 
