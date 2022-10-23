@@ -22,7 +22,7 @@ Here’s how the rendering pipeline looks in JagDoom:
 
 **Phase 1 “BSP”**
 
-Walks the BSP tree recursively and clips the world geometry.
+[Walks the BSP tree recursively and clips the world geometry](http://altimit.systems/articles/Doom%20Engine%20Review/page2.php).
 
 ![image](https://user-images.githubusercontent.com/1173058/187533799-70e0b3e6-a36d-47be-ae1e-c1ec734c6b74.png)
 
