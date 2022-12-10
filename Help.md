@@ -3,6 +3,9 @@
 ## Moving around the map
 Use the D-pad on your controller to move forward, left, backward, or right. In order to the strafe, hold the strafe button (which is C by default) and press left or right.
 
+## Actions
+Use one of the three main action buttons (A, B and C) to shoot, open the doors or strafe. The game provides several combinations of mappings for these buttons in the "Controls" menu.
+
 ## Shoulder buttons strafing
 The game supports modern controllers with shoulder buttons that can be remapped to strafing left or right. Set the "LR strafe" control scheme in the "Controls" menu to mapping that your controller provides for the shoulder buttons. For example, if the left and right shoulder buttons are mapped to Z and C respectively, set the "LR strafe" option to "ZC". This will also reassign actions otherwise mapped to Z and C to other buttons.
 
