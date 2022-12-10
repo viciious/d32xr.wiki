@@ -6,6 +6,18 @@ Use the D-pad on your controller to move forward, left, backward, or right. In o
 ## Shoulder buttons strafing
 The game supports modern controllers with shoulder buttons that can be remapped to strafing left or right. Set the "LR strafe" control scheme in the "Controls" menu to mapping that your controller provides for the shoulder buttons. For example, if the left and right shoulder buttons are mapped to Z and C respectively, set the "LR strafe" option to "ZC". This will also reassign actions otherwise mapped to Z and C to other buttons.
 
+| L/R strafe | C | X | Y | Z |
+|------------|---|---|---|---|
+| Y/Z        |A(C)| NW| L | R |
+| Z/C        | R  | NW| A(C) | L |
+| X/C        |A(C)| NW| L | R |
+
+Where:
+* NW - switch to the next weapon
+* A(C) - action currently assigned to the C button
+* L - strafe left
+* R - strafe right
+
 ## Switching between weapons
 The game has dedicated buttons to switch select between available weapons in ascending and descending order, which are mapped to X and Y by default on the 6-button controller. Alternatively, you can hold the START button and press A or B if you're using a 3-button controller.
 
