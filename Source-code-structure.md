@@ -6,7 +6,7 @@ Makes the 68000 code/data block used by the game. The binary block of data gener
 ### crt0.s
 Main start of the 68000 code. The 68000 jumps to _start after the 32X has been started. _start clears the ram, copies the data segment into ram, initializes the MD hardware, and then calls the 68000 _main entry. It contains all the assembly routines needed by the 68000 to handle communication between the 32X and SCD.
 
-### main.
+### main.c
 Holds the main() entry point. It tries to initialize the CD, if present. It also tries to initialize the MegaSD cart (allows playing CDDA music like the CD) if present. then calls do_main, which is in crt0.s.
 
 ### cd .s
