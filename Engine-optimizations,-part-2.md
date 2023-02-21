@@ -124,6 +124,8 @@ Note that on an NTSC system with a refresh rate of 60Hz, a single display frame 
 ## Source code
 Please refer to the source code for more information: https://github.com/viciious/d32xr/blob/master/r_cache.c
 
+***
+
 Written by Victor Luchits (Vic), 2022
 
 Edited by Matt Bennion (MatteusBeus)
