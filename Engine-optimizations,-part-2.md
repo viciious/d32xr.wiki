@@ -6,6 +6,8 @@ Reducing the amount of Input/Output operations is one of many types of optimizat
 ## Sega 32X hardware storage types
 The Sega 32X’s [access time](https://github.com/viciious/32XDK/wiki/SH2-on-the-32X#access-timing-of-each-cpu-to-32x-block) in relation to storage type/peripheral looks like this:
 
+<img width="599" alt="chart" src="https://user-images.githubusercontent.com/1173058/220352830-cfa72893-7089-406f-8872-44ef3bf1b3cf.png">
+
 The chart above highlights how hardware registers and CPU cache are the most optimal types of data storage, offering near equal access times. The 32x has only a handful of registers, along with 4KiB of cache within each SH-2 CPU. These hardware resources are small in size and not suitable for storing large amounts of data such as textures, models and sprites for long periods of time.
 
 The best option for storing data of this type is SDRAM (or simply RAM) which offers slightly higher access averages. The 32X only has 256KiB of SDRAM that is accessible via its CPUs.  
