@@ -101,7 +101,7 @@ D32XR also ensures that textures that occupy only a small area of the screen are
 Finally the engine caches only the highest priority texture on each frame. This prevents the game from pausing for long periods of time, while it is busy copying texture data from ROM to RAM.
 
 ### Replacement policy
-Unfortunately it does not matter how optimised your allocation policy is, you will eventually run out of cache space and memory and there will be the need to free up space to make room for new entries. There are a number of algorithms dedicated to solve this issue known as [cache-replacement policies.](https://en.wikipedia.org/wiki/Cache_replacement_policies) Some of the more commonly known policies include LRU (Least recently used), MRU (Most recently used), LRU (Least frequently used), MFU (Most frequently used) and FIFO (First in, First out).
+Unfortunately it does not matter how optimised your allocation policy is, you will eventually run out of cache space and memory and there will be the need to free up space to make room for new entries. There are a number of algorithms dedicated to solve this issue known as [cache-replacement policies.](https://en.wikipedia.org/wiki/Cache_replacement_policies) Some of the more commonly known policies include LRU (Least recently used), MRU (Most recently used), LFU (Least frequently used), MFU (Most frequently used) and FIFO (First in, First out).
 
 D32XR keeps track of the number of pixels for both cached and uncached textures and then makes smart decisions as to which entries in the cache it needs to replace, if any at all. The engine continuously adds new textures to the cache. Each time a new texture is added, an associated integer value which is called the “life counter”, is set to the maximum value.
 
@@ -109,7 +109,7 @@ When cache space is eventually exhausted, and the engine needs to make room for 
 
 
 ## Benchmarking results
-The game has a special debug mode, which turns off the texture cache and forces the game to read textures directly from cartridge ROM. The mode makes it easier to measure how the SDRAM cache affects performance. The mode displays a series of  counters  each of which represents a render stage and the time that render stage has taken to complete in milliseconds. The total number of milliseconds is represented by the ‘r’ counter. The screenshots below were taken on an NTSC system, with the in-game screen resolution set to 320x180.
+The game has a special debug mode, which turns off the texture cache and forces the game to read textures directly from cartridge ROM. The mode makes it easier to measure how the SDRAM cache affects performance. The mode displays a series of  counters  each of which represents a render stage and the time that render stage has taken to complete in milliseconds. The total number of milliseconds is represented by the ‘r’ counter. The screenshots below were taken on an NTSC system, with the in-game screen resolution set to 160x180.
 
 | Texture cache enabled | Texture cache disabled | Gain (ms) |
 |-----------------------|------------------------|-----------|
@@ -121,7 +121,7 @@ The game has a special debug mode, which turns off the texture cache and forces 
 
 The  screenshots above show how the texture cache increases the  speed of the rendering process in a typical Doom scene by 9-24 milliseconds, or by 13-28% on average. The simpler the scene, the less performance is gained as there is always a constant rendering cost (e.g. updating each pixel on the screen each frame is guaranteed to take a certain amount of CPU cycles).
 
-Note that on an NTSC system with a refresh rate of 60Hz, a single display frame takes 16.666ms, so any improvement above that number will provide a substantial frame rate increase. In the case of D32XR, this helps bring the average frame rate from lower to playable upper tens at fullscreen resolution of 320x180 - the resolution, other game consoles of the 5th generation do not support in Doom at all.
+Note that on an NTSC system with a refresh rate of 60Hz, a single display frame takes 16.666ms, so any improvement above that number will provide a substantial frame rate increase. In the case of D32XR, this helps bring the average frame rate from lower to playable upper tens at fullscreen resolution of 160x180.
 
 ## Source code
 Please refer to the source code for more information: https://github.com/viciious/d32xr/blob/master/r_cache.c
