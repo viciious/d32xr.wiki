@@ -126,6 +126,8 @@ Please refer to the source code for more information: https://github.com/viciiou
 
 ***
 
-Written by Victor Luchits (Vic), 2022
+Written by Victor Luchits (Vic), 2023
 
 Edited by Matt Bennion (MatteusBeus)
+
+Screenshots by Joseph Fenton (Chilly Willy)
