@@ -43,3 +43,6 @@ Moving around the level with the automap being on screen is accomplished by hold
 
 You can also scale resolution of the automap by holding the B button and pressing left or right on the D-pad.
 
+## Compatibility
+
+https://github.com/viciious/d32xr/wiki/Compatibility-matrix
