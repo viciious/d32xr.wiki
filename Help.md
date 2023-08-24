@@ -45,4 +45,4 @@ You can also scale resolution of the automap by holding the B button and pressin
 
 ## Compatibility
 
-https://github.com/viciious/d32xr/wiki/Compatibility-matrix
+[Compatibility matrix](https://github.com/viciious/d32xr/wiki/Compatibility-matrix)
