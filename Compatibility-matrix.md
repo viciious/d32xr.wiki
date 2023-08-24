@@ -2,13 +2,13 @@
 
 |                    | Bank switching  | Save RAM      |
 | ------------------ | --------------- | ------------- |
-| Mega EverDrive X3  | yes*            | yes*          |
+| Mega EverDrive X3  | yes\*           | yes\*         |
 | Mega EverDrive X5  | no              | no            |
 | Mega EverDrive X7  | no              | no            |
 | Mega EverDrive Pro | yes             | yes           |
 | TerraOnion MegaSD  | yes             | yes           |
 
-* early EverDrive models require a [special file](https://github.com/viciious/d32xr/blob/master/extras/megasave/D32XR.32x) to be placed in MEGA/SAVE directory so that the game could detect the flashcart model
+\* early EverDrive models require a [special file](https://github.com/viciious/d32xr/blob/master/extras/megasave/D32XR.32x) to be placed in MEGA/SAVE directory so that the game could detect the flashcart model
 
 ## Emulators
 
@@ -17,7 +17,7 @@
 | Kega Fusion         | yes             | yes           | no            |
 | Gens KMod           | no              | no            | no            |
 | RetroArch/picodrive | yes             | ?             | no            |
-| Ares*               | yes             | ?             | yes           |
+| Ares\*              | yes             | ?             | yes           |
 | Blastem             | ?               | ?             | ?             |
 
-* flaky - the game often crashes with an internal error message
+\* flaky - the game often crashes with an internal error message
