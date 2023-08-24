@@ -1,14 +1,17 @@
 ## Flashcarts
 
-|                    | Bank switching  | Save RAM      |
-| ------------------ | --------------- | ------------- |
-| Mega EverDrive X3  | yes:heavy_exclamation_mark:           | yes:heavy_exclamation_mark:         |
-| Mega EverDrive X5  | no              | no            |
-| Mega EverDrive X7  | no              | no            |
-| Mega EverDrive Pro | yes             | yes           |
-| TerraOnion MegaSD  | yes             | yes           |
+|                    | Bank switching  | Save RAM      | SegaCD emulation |
+| ------------------ | --------------- | ------------- | ---------------- |
+| Mega EverDrive     | yes ❗           | yes ❗         | no               |
+| Mega EverDrive X5  | ❓              | ❓             | no               |
+| Mega EverDrive X5  | no              | no            | no               |
+| Mega EverDrive X7  | no              | no            | no               |
+| Mega EverDrive Pro | yes             | yes           | no               |
+| TerraOnion MegaSD  | yes             | yes           | yes❗❗            |
+| NeoMyth            | yes             | no            | no               |
 
-:heavy_exclamation_mark: early EverDrive models require a [special file](https://github.com/viciious/d32xr/blob/master/extras/megasave/D32XR.32x) to be placed in MEGA/SAVE directory so that the game could detect the flashcart model
+❗ early EverDrive models require a [special file](https://github.com/viciious/d32xr/blob/master/extras/megasave/D32XR.32x) to be placed in MEGA/SAVE directory so that the game could detect the flashcart model
+❗❗ works via MSDEXP addon plugged into the expansion port
 
 ## Emulators
 
@@ -17,7 +20,8 @@
 | Kega Fusion         | yes             | yes           | no            |
 | Gens KMod           | no              | no            | no            |
 | RetroArch/picodrive | yes             | ?             | no            |
-| Ares:heavy_exclamation_mark:              | yes             | ?             | yes           |
+| Ares ❗              | yes             | ?             | yes           |
 | Blastem             | ?               | ?             | ?             |
+| MiSTer              | yes             | yes           | no            |
 
-:heavy_exclamation_mark: flaky - the game often crashes with an internal error message
+❗ flaky - the game often crashes with an internal error message
