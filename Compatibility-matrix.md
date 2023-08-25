@@ -12,7 +12,7 @@
 
 ❗ early EverDrive models require a [special file](https://github.com/viciious/d32xr/blob/master/extras/megasave/D32XR.32x) to be placed in MEGA/SAVE directory so that the game could detect the flashcart model
 
-❗❗ depending on MegaSD revision, may work via MSDEXP addon plugged into the expansion port
+❗❗ depending on MegaSD revision, emulation might work via MSDEXP addon plugged into the expansion port
 
 ## Emulators
 
