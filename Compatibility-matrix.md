@@ -3,7 +3,7 @@
 |                    | Bank switching  | Save RAM      | SegaCD emulation |
 | ------------------ | --------------- | ------------- | ---------------- |
 | Mega EverDrive     | yes ❗           | yes ❗         | no               |
-| Mega EverDrive X3  | ❓              | ❓             | no               |
+| Mega EverDrive X3  | yes             | no            | no               |
 | Mega EverDrive X5  | no              | no            | no               |
 | Mega EverDrive X7  | no              | no            | no               |
 | Mega EverDrive Pro | yes             | yes           | no               |
