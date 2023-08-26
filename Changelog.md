@@ -1,3 +1,36 @@
+# Changes in v3.1:
+* Fixed sound initialization in RetroArch
+* Fixed save RAM support on the MegaSD and some early Mega EverDrive models
+* Fixed music on Refinery not looping properly
+* Increased music playback speed by about 5%
+* Changed sky texture on the "Tower of Babel" to match the original
+* Slightly sped up the melting screen effect on PAL systems
+* Music driver now precaches the entire VGM file in SegaCD word ram to reduce bus contention
+
+# Changes in v3.0:
+* Added the iconic screen melt effect for scene changes
+* Added both the Cyberdemon and Spider MasterMind bosses along with their respective maps
+* Introduced Mip-mapping for walls and flats. This is enabled when the highest details setting in the menu is selected
+* The game now requires ROM bank switching support by flashcarts and emulators. Please note that degrees of compatibility across flashcarts and emulators may vary!
+* [BETA] New sound driver that uses the Sega CD hardware to offload sound mixing from the 32X.  This results in the game receiving an additional performance boost
+* The number of onscreen sprites has been increased from 60 to 128
+* Maps that have been superseded with CD and SMM encounters have been designated as secret levels
+* Introduced a new Help screen to the main menu, which outlines the basic controls
+* Added "cyberdemonspecial" and "spider mastermind special" DMAPINFO properties
+* The menu cursor now has the same response time in both PAL and NTSC
+* The intermission screen now also displays level completion time (in virtual NTSC time!)
+* Greatly optimized PWM sound mixer 
+* Reduced the maximum number of simultaneously played sound effects to 6
+* Decoupled stereo sound spatialization rate from PWM mixer, set it to 15Hz
+* Changed Doomguy's face turning logic in the statusbar to more closely mimic the original game
+* Bugfix: normal doors played the fast door sound upon closing
+* Bugfix: weapon position was slightly off center in widescreen mode
+* Fixed items not respawning properly in deathmatch
+* Added support for sector type 17 (random flicker)
+* Monsters can now use teleporters
+* The ROM header now lists Sega CD and Sega Mouse as supported devices
+* Various optimizations across the code
+
 # Changes in v2.2a
 * Fixed weapon position being off-center at some screen resolutions. 
 
