@@ -1,4 +1,4 @@
-# Changes in v3.1:
+# Changes in v3.1
 * Fixed sound initialization in RetroArch
 * Fixed save RAM support on the MegaSD and some early Mega EverDrive models
 * Fixed music on Refinery not looping properly
@@ -7,7 +7,7 @@
 * Slightly sped up the melting screen effect on PAL systems
 * Music driver now precaches the entire VGM file in SegaCD word ram to reduce bus contention
 
-# Changes in v3.0:
+# Changes in v3.0
 * Added the iconic screen melt effect for scene changes
 * Added both the Cyberdemon and Spider MasterMind bosses along with their respective maps
 * Introduced Mip-mapping for walls and flats. This is enabled when the highest details setting in the menu is selected
