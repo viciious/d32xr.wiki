@@ -140,7 +140,7 @@ Once the list is exhausted, the main CPU will then again wait for the secondary 
 
 **Phase 7**
 
-The same approach as in Phase 6, but used for drawing floors and ceilings: lock, consume, unlock and draw. Again, the CPUs will then synchronise and will not move on to Phase 8 until both CPUs are done with Phase 7.
+The same approach as in Phase 6, but used for drawing floors and ceilings: lock, consume, unlock and draw, except now this time we don't actually care about the draw order. This enables another optimization: we can presort the visplanes by their width (an approximation of the area), flat number and lighting value to minimize the pipeline stalls. Again, the CPUs will then synchronise and will not move on to Phase 8 until both CPUs are done with Phase 7.
 
 **Phase 8**
 
