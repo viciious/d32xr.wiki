@@ -1,3 +1,9 @@
+# Changes in v3.2
+* Fixed networking via ZeroTolerance link cable
+* Fixed playback order of CDDA tracks
+* Fixed savegames on Everdrive X5 and X7
+* Performance improvements and small bugfixes
+
 # Changes in v3.1
 * Fixed sound initialization in RetroArch
 * Fixed save RAM support on the MegaSD and some early Mega EverDrive models
