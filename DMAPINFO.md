@@ -1,1 +1,45 @@
-Stub
+# gameinfo
+
+* borderFlat
+* titleTime
+* creditsTime
+* titlePage
+* creditsPage
+* titleMus
+* titleCdTrack
+* intermissionMus
+* intermissionCdTrack
+* victoryMus
+* victoryCdTrack
+* endMus
+* endCdTrack
+* endText
+* endFlat
+* endShowCast
+* noAttractDemo
+* stopFireTime
+* titleStartPos
+* cdTrackOffset
+* spcmDirs
+
+# map
+
+* baronSpecial
+* cyberDemonSpecial
+* spiderMastermindSpecial
+* mancubiSpecial
+* arachnoSpecial
+* cyberDemonSpecial2
+* spiderMastermindSpecial2
+* pistolStart
+* next
+* sky
+* secretNext
+* mapNumber
+* music
+* cdTrack
+* intermissionText
+* secretIntermissionText
+* intermissionFlat
+* intermissionPic
+* secretIntermissionPic
