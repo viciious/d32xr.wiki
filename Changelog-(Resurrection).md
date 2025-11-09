@@ -1,3 +1,17 @@
+# Changes in v3.4:
+* Fixed long initialization time of split-screen multiplayer
+* Added framerate capping slidebar to video options
+* Small stability and performance improvements 
+
+# Changes in v3.3:
+* High-resolution weapon sprites
+* Unified color palette
+* Per-episode intermission screens
+* Memory optimizations
+* Composite textures
+* ROM image size has been reduced by 1MB
+* Low-detail rendering mode for flats
+
 # Changes in v3.2
 * Fixed networking via ZeroTolerance link cable
 * Fixed playback order of CDDA tracks
