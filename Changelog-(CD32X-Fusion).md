@@ -1,3 +1,40 @@
+# Changes in v3
+## Gameplay
+* The Arch-Vile returns!
+* Perform a line-of-sight check for splash damage to improve accuracy
+* Make Shocktroopers drop a Plasma Gun upon death
+* Fix an issue where double-sided special lines are not triggered by hitscan attacks
+* Mostly revert texturing changes made to the JagDoom port of Mt. Erebus
+* Port more maps from TNT: Evilution
+* Add dedicated sky textures for Ultim﻿ate Doom (Episode 4) and Doom II (Episode 3)
+* Fully initialize thinkers such as stairs
+* Fix soft lock in Dead Simple
+## Engine
+* Optimize memory usage and general performance
+* Add support for the 2-bit Creative Labs VOC sound format
+* Disable multi-core monster vision for demos
+## Renderer
+* Improve rendering performance
+* Add a new texture cache debugger
+* Add support for 4-bit textures
+* Tweak the palette to more closely match the original
+* Default flats to low-res mode
+* Use colormap with backed in dithering in the low-res mode in order to compensate for missing colors (looks best on CRT displays!)
+* Use checkerboard-pattern for dithering on low-res flats
+* Make fake contrast more pronounced
+* Change "potato" flats to always be rendered in low-res mode
+## Networking
+* Implement the initial synchronization protocol
+* Fix compatibility with cartridge versions of Ultima﻿te Doom 32X and 32X Resurrection
+## Miscellaneous
+* Add a new intro FMV
+* Fix the SPCM menu option
+* Play the alternative switch sound when exiting a menu
+* Restore the framerate cap slider
+* Fix CD tray ejection for the Model 1 MegaCD ﻿
+* Fix playback of the exit switch sound when finishing ﻿a level
+* Tweak the status bar micro-font for better legibility
+
 # Changes in v2
 ## Graphics
 - Add classic id software introductory Full Motion Video sequence
