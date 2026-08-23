@@ -1,3 +1,22 @@
+# Changes in v3.5:
+* Perform a line-of-sight check for splash damage to improve accuracy
+* Fully initialize thinkers such as stairs
+* Optimize memory usage and general performance
+* Disable multi-core monster vision for demos
+* Improve rendering performance
+* Add a new texture cache debugger
+* Tweak the palette to more closely match the original
+* Default flats to low-res mode
+* Use colormap with backed in dithering in the low-res mode in order to compensate for missing colors (looks best on CRT displays!)
+* Use checkerboard-pattern for dithering on low-res flats
+* Make fake contrast more pronounced
+* Change "potato" flats to always be rendered in low-res mode
+* Play the alternative switch sound when exiting a menu
+* Restore the framerate cap slider
+* Fix playback of the exit switch sound when finishing a level
+* Tweak the status bar micro-font for better legibility
+* Fix animation on torches and other misc game objects 
+
 # Changes in v3.4:
 * Fixed long initialization time of split-screen multiplayer
 * Added framerate capping slidebar to video options
