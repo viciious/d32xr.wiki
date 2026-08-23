@@ -1,1 +1,0 @@
-- Rocket damage penetrates walls, cause - a missing sight check in P_RadiusAttack: https://github.com/Arc0re/jaguardoom/blob/master/p_map.c#L333
